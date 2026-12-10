@@ -152,3 +152,37 @@ footer{background:#f8eee5;color:#80635b}
  .letter-progress{order:3;width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ===== FULL-CLARITY THEME IMAGES (no faded overlays) ===== */
+.welcome{
+  background-image:url("assets/theme-intro-kiss.jpg") !important;
+  background-position:center 34% !important;
+  background-size:cover !important;
+}
+.welcome-card{background:rgba(255,248,232,.94);backdrop-filter:none}
+.theme{
+  background-image:url("assets/theme-sunset-couple.jpg") !important;
+  background-position:center !important;background-size:cover !important;
+}
+.theme-card{background:rgba(50,34,52,.86);backdrop-filter:none}
+.newspaper-section{
+  background-image:url("assets/theme-vintage-rose.jpg") !important;
+  background-position:center center !important;background-size:cover !important;
+  background-attachment:scroll !important;
+}
+.projects{
+  background-image:url("assets/theme-anime-collage.jpg") !important;
+  background-position:center center !important;background-size:cover !important;
+}
+.panel{background:transparent !important;}
+.panel:before{opacity:1 !important;}
+#letters{background:none !important;}
+#hunt{background:none !important;}
+#voice{background:none !important;}
+#capsule{background:none !important;}
+.letter-paper:before{opacity:1 !important;}
+/* Keep reading surfaces crisp while the full artwork remains visible around them. */
+.clue-card,.audio-card,.wish-box,.capsule-chapters article{background:rgba(255,248,239,.96)}
+.letter-paper{background:rgba(255,249,239,.94)}
+.project-card{background:rgba(255,250,246,.94)}
+.ending{background-image:url("assets/theme-love-collage.jpg") !important;background-position:center !important;background-size:cover !important;}
