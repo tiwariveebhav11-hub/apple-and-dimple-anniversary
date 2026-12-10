@@ -2,112 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#7d294b">
-<title>Apple & Dimple — Our Little Love Story</title>
+<meta name="theme-color" content="#681f39"><title>Apple & Dimple — Three Months</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><i>♡</i><i>✦</i><i>❀</i><i>♡</i><i>✧</i><i>❀</i><i>♡</i></div>
-<audio id="siteMusic" src="assets/background-song.mp3" loop preload="auto"></audio>
-<div class="music-control" id="musicControl" hidden><button id="musicToggle" aria-label="Pause background music">♫ <span>Music playing</span> ⏸</button></div>
-
-<section id="welcome" class="screen welcome">
-  <div class="welcome-orbit"><span>♥</span><span>✧</span><span>❀</span></div>
-  <div class="welcome-card glass">
-    <p class="eyebrow">A LITTLE WORLD MADE JUST FOR YOU</p>
-    <div class="hero-heart">♡</div>
-    <h1>Happy Anniversary,<br><em>Dimple</em></h1>
-    <h2>My Love <span>♥</span> Dimple</h2>
-    <p class="intro-copy">A tiny universe of our memories, silly moments and forever dreams.</p>
-    <button class="btn btn-primary" id="welcomeNext">Step into our story <span>→</span></button>
-    <div class="tiny-note">made with all my love · your Apple 🍎</div>
-  </div>
+<audio id="music" src="assets/background-song.mp3" loop preload="auto"></audio>
+<div class="music-pill" id="musicPill" hidden><button id="musicToggle" aria-label="Pause music">♫ <span>Music on</span> ⏸</button></div>
+<section id="welcome" class="screen welcome themed-screen" data-theme="intro">
+  <div class="glow"></div><div class="petals" aria-hidden="true">♥　✧　♥</div>
+  <div class="welcome-card"><p class="eyebrow">A LITTLE WORLD MADE JUST FOR YOU</p><div class="heart-mark">♥</div><h1>Happy Three Month<br>Anniversary</h1><h2>Dimple</h2><p class="small">A celebration of our little moments, memories and dreams.</p><button class="primary" id="enter">Open our little world <span>→</span></button></div>
 </section>
-
-<section id="prelude" class="screen prelude hidden">
-  <div class="prelude-card">
-    <div class="floating-rose">🌹</div><p class="eyebrow">APPLE & DIMPLE</p>
-    <h1>Some stories are written in stars…<br><em>ours is written in little moments.</em></h1>
-    <p>Take my hand, my love. There is a whole little world waiting for you.</p>
-    <div class="sparkle-line">✧ · · · ♥ · · · ✧</div>
-    <button class="btn btn-primary" id="openNewspaper">Open The Love Times <span>♥</span></button>
-  </div>
+<section id="theme" class="screen theme hidden themed-screen" data-theme="sunset">
+ <div class="theme-card"><p class="eyebrow">APPLE & DIMPLE</p><div class="rose">❀</div><h1>Three Months.<br>So Many Little Memories.</h1><p>Made with love, just for you.</p><button class="primary" id="toPaper">Let's begin ♥</button></div>
 </section>
-
-<main id="world" class="hidden">
-<header class="site-header">
-  <a class="wordmark" href="#newspaper">♥ Apple <span>&</span> Dimple</a>
-  <nav><a href="#newspaper">Front Page</a><a href="#letters">Letters</a><a href="#treasure">Treasure</a><a href="#voice">Voice</a><a href="#capsule">Our Future</a></nav>
-</header>
-
-<section id="newspaper" class="newspaper-section section-shell">
-  <div class="section-heading"><p class="eyebrow">OUR LOVE EDITION · OCTOBER–DECEMBER 2026</p><h2>The Love Times</h2><p>One front page. A thousand little feelings. ♥</p></div>
-  <figure class="newspaper-frame"><img src="assets/the-love-times.png" alt="The Love Times — our anniversary newspaper front page"></figure>
-  <div class="page-turn-note">✦ Turn the page, my love ✦</div>
-</section>
-
-<section id="letters" class="section-shell letters-section">
-  <div class="section-heading"><p class="eyebrow">OPEN WHEN YOUR HEART NEEDS A HUG</p><h2>Five Letters From My Heart</h2><p>Every envelope has its own little world. Choose one, sweetheart.</p></div>
-  <div class="letter-grid" id="letterGrid"></div>
-  <article id="letterReader" class="letter-reader hidden" aria-live="polite">
-    <button class="text-back" id="closeLetter">← All five letters</button>
-    <div class="letter-inner"><div class="letter-stamp">♥</div><p class="letter-kicker" id="letterKicker"></p><h3 id="letterTitle"></h3><div class="letter-body" id="letterBody"></div><div class="letter-sign">Always yours, Apple 🍎</div></div>
-  </article>
-</section>
-
-<section id="treasure" class="section-shell treasure-section">
-  <div class="section-heading"><p class="eyebrow">A LITTLE SECRET ADVENTURE</p><h2>The 3-Month Mystery Hunt</h2><p>Three clues. Three pieces of us. One heart waiting at the end.</p></div>
-  <div class="treasure-wrap">
-    <div class="treasure-art"><div class="treasure-chest"><span>♡</span></div><div class="orbit orbit-a">✦</div><div class="orbit orbit-b">♥</div><div class="orbit orbit-c">✧</div></div>
-    <div class="clue-card">
-      <div class="progress-dots"><span class="active"></span><span></span><span></span></div>
-      <p class="eyebrow" id="clueNumber">CLUE 01 · THE BEGINNING</p>
-      <h3 id="clueTitle">The Walk That Started It All</h3>
-      <p id="clueText">Think of the day our paths first crossed. We were near a pandal, and I asked you for something simple. What did I ask you for?</p>
-      <input id="clueAnswer" type="text" autocomplete="off" placeholder="Type your answer…">
-      <p class="hint" id="clueHint">A little hint: I was thirsty, but you needed it for the day. 💧</p>
-      <button class="btn btn-primary" id="checkClue">Unlock the next clue ♥</button>
-      <div id="treasureFinal" class="treasure-final hidden"><div class="final-gem">💗</div><h3>My Favourite Person,<br>My Favourite Memory.</h3><p>You found every little piece of our story. And my favourite treasure will always be you, Dimple.</p><strong>Forever your Apple 🍎</strong></div>
-    </div>
-  </div>
-</section>
-
-<section id="voice" class="section-shell voice-section">
-  <div class="section-heading"><p class="eyebrow">A LITTLE PIECE OF MY HEART</p><h2>A Voice From My Heart</h2><p>Close your eyes, get comfy, and listen to me for a little while.</p></div>
-  <div class="voice-card">
-    <div class="voice-orb"><span>♫</span><i>♥</i></div>
-    <p class="voice-label">A MESSAGE JUST FOR YOU</p>
-    <h3>From your Dudu, with love</h3>
-    <p class="voice-caption">The complete original voice recording, just as you sent it.</p>
-    <audio controls preload="metadata" src="assets/voice-message.mp3"></audio>
-    <div class="voice-duration">♡ · 4:19 · uncut original recording · ♡</div>
-  </div>
-</section>
-
-<section id="capsule" class="section-shell capsule-section">
-  <div class="section-heading"><p class="eyebrow">SEALED WITH ALL MY LOVE</p><h2>Our Future Time Capsule</h2><p>Little dreams I want to turn into our everyday life.</p></div>
-  <div class="capsule-stage">
-    <button class="capsule-jar" id="openCapsule" aria-label="Open our future time capsule"><span class="jar-lid"></span><span class="jar-glow">♥</span><span class="jar-label">OUR FUTURE<br><small>OUR LITTLE DREAMS</small></span><span class="jar-hint">Tap to open ✧</span></button>
-    <div class="capsule-content hidden" id="capsuleContent">
-      <article class="dream-card dream-one"><span>CHAPTER 01 · BEFORE OUR FOREVER ☕</span><h3>Little dates, big smiles</h3><p>After your college, I want to take you to cafés, go on movie dates, cook food at home and bring it for you. I want to surprise you with cute gifts and flowers, help you study, support you and cheer for you. More than anything, I want to see you happy and successful.</p></article>
-      <article class="dream-card dream-two"><span>CHAPTER 02 · BUILDING OUR LITTLE WORLD 🏡</span><h3>A place of our own</h3><p>I dream of us living together in an apartment, both working and earning, building our little world side by side. A home full of laughter, comfort, silly talks and love.</p></article>
-      <article class="dream-card dream-three"><span>CHAPTER 03 · OUR LITTLE FAMILY 🧸</span><h3>Our sweetest someday</h3><p>I imagine our little family with two tiny babies — <b>Junior Vaibhav</b> and <b>Junior Vaishnavi</b>. A little world that we build together, with love in every corner.</p></article>
-      <div class="capsule-wish"><span>MY BIGGEST WISH FOR YOU</span><p>I want to see you happy and successful. I will support your dreams, stand beside you and cheer for you at every step. Always. ❤️</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="ending" class="ending-section">
-  <div class="ending-stars">✧　♥　✦　♡　✧　♥　✦</div>
-  <p class="eyebrow">AND THIS IS JUST THE BEGINNING…</p>
-  <h2>Our first three months,<br>countless little memories<br>and so many dreams waiting to come true.</h2>
-  <div class="ending-heart">♥</div>
-  <h3>Happy 3 Months, Dimple ❤️</h3>
-  <p class="forever">Forever Your Apple 🍎</p>
-  <small>A little world made just for you.</small>
-  <div class="petal-rain">🌹　♡　🌸　♥　🌹</div>
-</section>
-<footer>made with love, for Dimple · Apple & Dimple ♥</footer>
+<main id="main" class="hidden">
+<header class="topbar"><div class="brand">♥ Apple & Dimple</div><button class="menu-btn" id="menuBtn">Explore ↓</button></header>
+<section class="newspaper-section themed-section" id="newspaper" data-theme="vintage"><div class="section-kicker">OUR LITTLE FRONT PAGE</div><h2>The Love Times</h2><p class="lead">Our Love Edition · Three beautiful months together</p><img class="newspaper" src="assets/the-love-times.png" alt="The Love Times anniversary newspaper front page"><div class="paper-note">The exact front-page image you selected.</div></section>
+<section class="projects themed-section" id="projects" data-theme="collage"><div class="section-kicker">OPEN OUR LITTLE WORLD</div><h2>Our memories & little surprises</h2><div class="project-grid">
+<button class="project-card" data-open="letters"><span class="project-icon">✉</span><b>Open When — 5 Letters</b><small>Five little notes, written from my heart.</small><span class="arrow">Open →</span></button>
+<button class="project-card" data-open="hunt"><span class="project-icon">♡</span><b>The 3-Month Mystery Hunt</b><small>Three clues, little memories and a final reveal.</small><span class="arrow">Start →</span></button>
+<button class="project-card" data-open="voice"><span class="project-icon">♫</span><b>A Voice From My Heart</b><small>My real voice, with all the feelings in it.</small><span class="arrow">Listen →</span></button>
+<button class="project-card" data-open="capsule"><span class="project-icon">✧</span><b>Our Future Time Capsule</b><small>A little glimpse of the life I dream of with you.</small><span class="arrow">Open →</span></button>
+</div></section>
+<section class="panel hidden themed-section" id="letters" data-theme="letters"><button class="back">← Back</button><div class="section-kicker">OPEN WHEN</div><h2>Five Letters From My Heart 💌</h2><p class="lead">Choose an envelope to open it.</p><div class="letter-list" id="letterList"></div><article class="letter-paper hidden" id="letterPaper"><button class="back" id="closeLetter">← All letters</button><div id="letterContent"></div></article></section>
+<section class="panel hidden themed-section" id="hunt" data-theme="sunset"><button class="back">← Back</button><div class="section-kicker">A LITTLE ADVENTURE</div><h2>The 3-Month Mystery Hunt 🔎</h2><div class="clue-card"><span class="clue-number" id="clueNumber">CLUE 01 / 03</span><h3 id="clueTitle">The Walk That Started It All</h3><p id="clueText">Think back to the day our paths first crossed. Where were we helping set up a stall, and what did you ask me for?</p><input id="clueAnswer" placeholder="Type your answer…"><p class="hint" id="hint"></p><button class="primary" id="checkClue">Check answer</button></div><div id="finalPuzzle" class="hidden"><h3>The Final Picture Puzzle ❤️</h3><p class="final-line">My Favourite Person, My Favourite Memory. ❤️</p></div></section>
+<section class="panel hidden themed-section" id="voice" data-theme="doorway"><button class="back">← Back</button><div class="section-kicker">A VOICE FROM MY HEART</div><h2>Just listen to me for a little while 🎧</h2><p class="lead">The complete original voice recording.</p><div class="audio-card"><div class="sound-wave">♫ ♫ ♫ ♫ ♫</div><audio controls preload="metadata" src="assets/voice-message.mp3"></audio><small>4:19 · Original recording</small></div><p class="hint">The background song continues softly while you explore the site. You can pause it anytime using the music control.</p></section>
+<section class="panel hidden themed-section" id="capsule" data-theme="love"><button class="back">← Back</button><div class="section-kicker">SEALED WITH LOVE</div><h2>Our Future Time Capsule ⏳</h2><p class="lead">A few dreams I want to turn into memories with you.</p><div class="capsule-jar" id="jar">♡<small>OUR FUTURE</small></div><div class="capsule-chapters">
+<article><span>01 · BEFORE OUR FOREVER ☕</span><h3>Little dates, big smiles</h3><p>After college, I want to take you to cafés, go on dates and watch movies with you. I want to bring food cooked by my own hands, surprise you with cute gifts and flowers, help you with your studies, support you and cheer for every little and big success of yours.</p></article>
+<article><span>02 · BUILDING OUR LITTLE WORLD 🏡</span><h3>A place of our own</h3><p>I dream of us living together in an apartment, both working, earning and building our own little world side by side.</p></article>
+<article><span>03 · OUR LITTLE FAMILY 👨‍👩‍👧‍👦</span><h3>A dream for someday</h3><p>I imagine our little family with two babies. If we have a boy, the name in my dream is Junior Vaibhav; if we have a girl, Junior Vaishnavi.</p></article>
+</div><div class="wish-box"><h3>My biggest wish for you ❤️</h3><p>I always want to see you happy and successful. I want to support your dreams, stand beside you and cheer for you at every step.</p></div></section>
+<section class="ending themed-section" id="ending" data-theme="hearts"><div class="stars">✦　·　♥　·　✧　·　✦</div><p class="eyebrow">AND THIS IS JUST THE BEGINNING…</p><h2>Our first three months,<br>countless little memories<br>and so many dreams ahead.</h2><div class="end-heart">♥</div><h3>Happy 3 Months, Dimple</h3><p>Forever your Apple 🍎</p><small>A little world made just for you.</small></section>
+<footer>Made with love · Apple & Dimple ♥</footer>
 </main>
 <script src="script.js"></script>
 </body></html>
