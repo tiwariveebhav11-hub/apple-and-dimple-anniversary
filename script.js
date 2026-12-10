@@ -46,5 +46,32 @@ letters.forEach((l,i)=>{
  b.append(seal,title,open);b.addEventListener('click',()=>renderLetter(i));list.appendChild(b);
 });
 $('#closeLetter').addEventListener('click',()=>{$('#letterPaper').classList.add('hidden');$('#letterList').classList.remove('hidden')});
-const clues=[{title:'The Walk That Started It All',text:'Think back to the day our paths first crossed. Where were we helping set up a stall, and what did you ask me for?',answers:['hal','hal durgapandal','durgapandal'],hint:'Hint: Think of the place where the Durgapandal stall was being set up.'},{title:'The Secret Language of Us',text:'Your special nickname for him is hidden in your little language. What is it?',answers:['apple'],hint:'Hint: It is also the name of a fruit.'},{title:'The Final Picture Puzzle',text:'You made it to the final clue. One last little message is waiting for you.',answers:['reveal'],hint:'Type REVEAL to finish the mystery hunt.'}];let ci=0;$('#checkClue').addEventListener('click',()=>{const val=$('#clueAnswer').value.trim().toLowerCase();if(clues[ci].answers.includes(val)){ci++;if(ci===2){$('#clueNumber').textContent='CLUE 03 / 03';$('#clueTitle').textContent=clues[ci].title;$('#clueText').textContent=clues[ci].text;$('#clueAnswer').value='reveal';$('#clueAnswer').placeholder='Type REVEAL to open the picture';$('#hint').textContent='Final clue unlocked ❤️'}else{$('#clueNumber').textContent=`CLUE 0${ci+1} / 03` ;$('#clueTitle').textContent=clues[ci].title;$('#clueText').textContent=clues[ci].text;$('#clueAnswer').value='';$('#hint').textContent='Correct! The next clue is unlocked ❤️'}}else{$('#hint').textContent=clues[ci].hint}});
-$('#checkClue').addEventListener('click',()=>{if(ci===3 && $('#clueAnswer').value.trim().toLowerCase()==='reveal'){$('#finalPuzzle').classList.remove('hidden');$('#clueAnswer').disabled=true;$('#checkClue').disabled=true;$('#hint').textContent='You found the final message. ❤️'}});
+const clues=[
+ {title:'The Walk That Started It All',text:'Think back to the day our paths first crossed. Where were we helping set up a stall, and what did you ask me for?',answers:['hal','hal durgapandal','durgapandal'],hint:'Hint: Think of the place where the Durgapandal stall was being set up.'},
+ {title:'The Secret Language of Us',text:'Your special nickname for him is hidden in your little language. What is it?',answers:['apple'],hint:'Hint: It is also the name of a fruit.'},
+ {title:'The Final Picture Puzzle',text:'You made it to the final clue. One last little message is waiting for you.',answers:['reveal'],hint:'Hint: Type REVEAL when you are ready to see the final message.'}
+];
+let ci=0;
+$('#clueAnswer').value='';
+$('#clueAnswer').placeholder='Type your answer…';
+$('#hint').textContent='';
+$('#finalPuzzle').classList.add('hidden');
+$('#checkClue').addEventListener('click',()=>{
+ const val=$('#clueAnswer').value.trim().toLowerCase();
+ if(!val){$('#hint').textContent='Please type your answer first.';return;}
+ if(!clues[ci].answers.includes(val)){$('#hint').textContent=clues[ci].hint;return;}
+ if(ci===2){
+  $('#finalPuzzle').classList.remove('hidden');
+  $('#clueAnswer').disabled=true;
+  $('#checkClue').disabled=true;
+  $('#hint').textContent='You found the final message. ❤️';
+  return;
+ }
+ ci++;
+ $('#clueNumber').textContent=`CLUE 0${ci+1} / 03`;
+ $('#clueTitle').textContent=clues[ci].title;
+ $('#clueText').textContent=clues[ci].text;
+ $('#clueAnswer').value='';
+ $('#clueAnswer').placeholder='Type your answer…';
+ $('#hint').textContent='Correct! The next clue is unlocked ❤️';
+});
